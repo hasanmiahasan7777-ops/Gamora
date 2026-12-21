@@ -1054,8 +1054,8 @@ footer{border-top:1px solid #3b2166;color:#b3a6d9;text-align:center;padding:26px
 <img loading="lazy" src="https://img.gamemonetize.com/t1a6y3txgx1n9b1bhurm0dihg1ruwcrk/512x384.jpg" alt="Grass Rush Adventure"><div class="t">Grass Rush Adventure</div><div class="c">Clicker</div></a></main>
 <script>
 const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')];let cat='all';
-function filt(){const s=q.value.toLowerCase();cards.forEach(c=>c.style.display=(cat==='all'||c.dataset.cat.split(' ').includes(cat))&&c.dataset.title.includes(s)?'':'none')}
-q.oninput=filt;document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;filt()});
+function norm(v){return (v||'').toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim()}function filt(){const words=norm(q.value).split(' ').filter(Boolean);const hay=c=>norm((c.dataset.title||'')+' '+(c.dataset.cat||'')+' '+c.textContent);let show=cards.filter(c=>words.length?words.every(w=>hay(c).includes(w)):(cat==='all'||c.dataset.cat.split(' ').includes(cat)));if(words.length>1&&!show.length)show=cards.filter(c=>words.some(w=>hay(c).includes(w)));let empty=document.getElementById('noResults');if(!empty){empty=document.createElement('p');empty.id='noResults';empty.textContent='No games found. Try puzzle, racing, arcade or run.';empty.style.cssText='text-align:center;padding:40px 16px;color:#d8ccff;font-size:18px';document.getElementById('grid').after(empty)}empty.style.display=show.length?'none':'';const set=new Set(show);cards.forEach(c=>c.style.display=set.has(c)?'':'none')}
+q.oninput=()=>{if(q.value.trim()){cat='all';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.cat==='all'))}filt()};document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;filt()});
 </script>
 <footer>© 2026 Gamora — Free online games, no download needed. Games are provided by GameMonetize and their developers.</footer>
 </body></html>
